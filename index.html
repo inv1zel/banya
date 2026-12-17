@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Жар — бани с бронированием</title>
+<meta name="claude:search" content="Тёмный сайт бани с выбором даты и свободного времени. Есть описание парных, цены, дополнительные услуги, отзывы и контакты. Это демонстрационный макет с примерными данными.">
+<link href="https://fonts.googleapis.com/css2?family=Prata&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#19130f;--card:#261d17;--line:#4a392c;--text:#f1e7da;--mute:#b4a290;--heat:#e2a15a;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Manrope,sans-serif}
+.w{max-width:960px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:Prata,serif;font-weight:400;line-height:1.2}h1{font-size:clamp(2.4rem,7vw,4.6rem);margin:0 0 16px}h2{font-size:2rem;margin:64px 0 20px}
+nav{display:flex;justify-content:space-between;padding:18px 0}a{color:var(--heat)}
+.hero{padding:80px 20px;background:radial-gradient(ellipse at 50% 120%,#8a4319,transparent 65%);text-align:center}
+.btn,button{font:600 1rem Manrope,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--text);padding:10px 16px;border-radius:6px;cursor:pointer;text-decoration:none}
+.go{background:var(--heat);border-color:var(--heat);color:#1d1208}
+button[aria-pressed=true]{border-color:var(--heat);background:#5a3418}button:disabled{opacity:.35;cursor:default;text-decoration:line-through}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--card);border-radius:10px;padding:20px}.ph{height:150px;border-radius:6px;background:repeating-linear-gradient(90deg,#5b3a23 0 30px,#4a2e1b 30px 32px);display:grid;place-items:end start;padding:8px;font-size:.8rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+input{font:inherit;width:100%;padding:11px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:6px;margin-bottom:10px}
+td{padding:8px 24px 8px 0;border-bottom:1px solid var(--line)}
+footer{margin-top:64px;padding:24px 0;border-top:1px solid var(--line);color:var(--mute)}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+.hero{position:relative;overflow:hidden}.hero>*{position:relative;animation:up .8s both}.hero p{animation-delay:.15s}.hero .btn{animation-delay:.3s;display:inline-block}
+.hero::before,.hero::after{content:"";position:absolute;left:10%;bottom:-120px;width:260px;height:260px;border-radius:50%;background:#f1e7da;filter:blur(60px);opacity:0;animation:steam 7s linear infinite}.hero::after{left:60%;animation-delay:3.5s}
+@keyframes steam{30%{opacity:.14}to{transform:translateY(-340px) scale(1.6);opacity:0}}
+@keyframes up{from{opacity:0;transform:translateY(20px)}}
+@supports (animation-timeline:view()){.card,h2{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}#book+.card{animation:none}}
+.btn,button{transition:transform .15s}button:not(:disabled):active,.btn:active{transform:scale(.95)}
+#slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}table{width:100%;border-collapse:collapse}td:last-child{text-align:right;padding-right:0;white-space:nowrap}input[type=date]{min-width:0;display:block;min-height:46px}button{min-height:44px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+#my{animation:none;padding:14px 20px}#my p{margin:6px 0}
+dialog{background:var(--card);color:var(--text);border:1px solid var(--heat);border-radius:14px;text-align:center;padding:28px;width:min(320px,90vw)}dialog[open]{animation:pop .4s cubic-bezier(.2,1.5,.4,1)}dialog::backdrop{background:#000a}
+dialog svg{width:96px;fill:none;stroke:var(--heat);stroke-width:4;stroke-linecap:round}dialog circle,dialog path{stroke-dasharray:160;animation:draw .8s ease both}dialog path{animation-delay:.5s}
+@keyframes pop{from{transform:scale(.7);opacity:0}}@keyframes draw{from{stroke-dashoffset:160}}
+</style>
+</head>
+<body>
+<div class="w"><nav><strong>Жар</strong><a href="#my">Перенести запись</a></nav><div class="card" id="my"></div></div>
+<header class="hero"><h1>Баня только для вашей компании</h1><p>Дровяная парная, холодная купель и тихая комната отдыха.</p><a class="btn go" href="#book">Выбрать время</a></header>
+<main class="w">
+<h2>Наши бани</h2><div class="grid" id="baths"></div>
+<h2 id="book">Бронирование</h2>
+<div class="card">
+<div class="row" id="pick"></div>
+<label>Дата<input type="date" id="date"></label>
+<label>Сколько часов<div class="row" id="dur"></div></label>
+<div>Время начала</div><div class="row" id="slots"></div>
+<div>Дополнительно</div><div class="row" id="extras"></div>
+<input id="name" placeholder="Ваше имя" aria-label="Ваше имя"><input id="tel" type="tel" placeholder="Телефон" aria-label="Телефон">
+<p id="sum" aria-live="polite"></p><button class="go" id="send">Забронировать</button><p id="msg" role="status"></p>
+</div>
+<h2>Цены и услуги</h2><table id="prices"></table>
+<h2>Отзывы</h2><p>Примеры, замените на настоящие.</p><div class="grid">
+<div class="card">«Пар мягкий, купель ледяная. Отметили день рождения, вернёмся».<br>Анна</div>
+<div class="card">«Чисто, тепло к нашему приходу, веники отличные».<br>Игорь</div></div>
+<h2>Контакты</h2><p>Москва, ул. Примерная, 1. Ежедневно с 10:00 до 23:00.<br>Телефон: <a href="tel:+79000000000">+7 (900) 000-00-00</a><br>Почта: <a href="mailto:info@example.ru">info@example.ru</a><br><a href="https://www.google.com/maps/search/?api=1&query=Москва" target="_blank" rel="noopener">Открыть карту</a></p>
+<footer>Жар. Демонстрационный макет.</footer>
+</main>
+<dialog id="ok"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="23"/><path d="M15 27l8 8 15-17"/></svg><h3 id="okt"></h3><p id="okp"></p><p><small>Это демо: заявка пока никуда не отправляется.</small></p><form method="dialog"><button class="go">Отлично</button></form></dialog>
+<script>
+const B=[["Кедровая",2500,"до 6 человек, купель"],["Большая",4000,"до 12 человек, бассейн и чан"]],E=[["Веник",500],["Чан с травами",2000],["Пармастер",3500]];
+let b=0,d=2,t=null,x=new Set,mem=[],edit=null;
+const $=i=>document.getElementById(i);
+try{mem=JSON.parse(localStorage.getItem("zhar"))||[]}catch(e){}
+const iso=n=>new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+$("date").value=$("date").min=iso(new Date(Date.now()+864e5));
+B.forEach(([n,p,i])=>$("baths").insertAdjacentHTML("beforeend",`<div class="card"><div class="ph">Место для фото</div><h3>${n}</h3><p>${i}. ${p} ₽ в час.</p></div>`));
+$("prices").innerHTML=[...B.map(a=>[a[0]+", час",a[1]]),...E].map(([n,p])=>`<tr><td>${n}</td><td>${p} ₽</td></tr>`).join("");
+function chips(id,list,on,click,off){$(id).replaceChildren(...list.map(([v,l])=>{const e=document.createElement("button");e.type="button";e.textContent=l;e.setAttribute("aria-pressed",on(v));e.disabled=off?off(v):false;e.onclick=ev=>{ev.preventDefault();click(v);draw()};return e}))}
+const busy=h=>{const day=$("date").value;if(h+d>23||new Date(`${day}T${String(h).padStart(2,"0")}:00`)<new Date)return true;return mem.some((m,i)=>i!==edit&&m.b===b&&m.day===day&&h<m.t+m.d&&m.t<h+d)};
+const total=()=>B[b][1]*d+[...x].reduce((s,i)=>s+E[i][1],0);
+const when=m=>`${B[m.b][0]}, ${m.day.split("-").reverse().join(".")} в ${m.t}:00, ${m.d} ч`;
+function mine(){const l=mem.map((m,i)=>[m,i]).filter(([m])=>m.day>=iso(new Date));
+$("my").innerHTML=l.length?"<strong>Мои записи</strong>":"Здесь появятся ваши записи, их можно будет перенести.";
+l.forEach(([m,i])=>{const r=document.createElement("p"),k=document.createElement("button");r.textContent=when(m)+" ";k.textContent=edit===i?"Не переносить":"Перенести";
+k.onclick=()=>{if(edit===i){edit=null;t=null}else{edit=i;b=m.b;d=m.d;t=null;x=new Set(m.x);$("date").value=m.day;$("name").value=m.n||"";$("tel").value=m.p||"";$("book").scrollIntoView()}draw()};const c=document.createElement("button");c.textContent="Отменить запись";
+c.onclick=()=>{if(!c.dataset.sure){c.dataset.sure=1;c.textContent="Точно отменить?";return}mem.splice(i,1);edit=null;t=null;try{localStorage.setItem("zhar",JSON.stringify(mem))}catch(e){}$("msg").textContent="";draw()};
+r.append(document.createElement("br"),k," ",c);$("my").append(r)})}
+function draw(){
+$("send").textContent=edit===null?"Забронировать":"Перенести запись";mine();
+if(t!==null&&busy(t))t=null;
+chips("pick",B.map((a,i)=>[i,a[0]]),i=>i===b,i=>b=i);
+chips("dur",[2,3,4,5].map(h=>[h,h+" ч"]),h=>h===d,h=>d=h);
+chips("slots",Array.from({length:13},(_,i)=>[i+10,i+10+":00"]),h=>h===t,h=>t=h,busy);
+chips("extras",E.map((a,i)=>[i,`${a[0]} +${a[1]} ₽`]),i=>x.has(i),i=>x.has(i)?x.delete(i):x.add(i));
+$("sum").textContent=`${B[b][0]}, ${d} ч${t===null?"":", с "+t+":00"}. Итого ${total()} ₽`}
+$("date").onchange=()=>{$("msg").textContent="";draw()};
+$("send").onclick=()=>{const n=$("name").value.trim(),p=$("tel").value.trim(),day=$("date").value;
+if(!day||t===null||!n||p.replace(/\D/g,"").length<7){$("msg").textContent="Выберите дату и время, укажите имя и телефон.";return}
+const rec={b,day,t,d,n,p,x:[...x]},moved=edit!==null;if(moved)mem[edit]=rec;else mem.push(rec);edit=null;try{localStorage.setItem("zhar",JSON.stringify(mem))}catch(e){}
+$("msg").textContent="";$("okt").textContent=moved?"Запись перенесена!":"Всё записано!";$("okp").textContent=when(rec);$("ok").showModal();t=null;draw()};
+draw();
+</script>
+</body>
+</html>
